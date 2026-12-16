@@ -1,0 +1,79 @@
+name: CI/CD
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  test:
+    name: Test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: pip install -r app/requirements-dev.txt
+
+      - name: Run tests
+        run: cd app && pytest -v
+
+      - name: Check the Docker image builds
+        run: docker build -t portfolio-app:test .
+
+  deploy:
+    name: Deploy to AWS EC2
+    needs: test
+    # Only deploy on pushes to main, not on pull requests
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up SSH key
+        run: |
+          mkdir -p ~/.ssh
+          echo "${{ secrets.EC2_SSH_KEY }}" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+          ssh-keyscan -H "${{ secrets.EC2_HOST }}" >> ~/.ssh/known_hosts
+
+      - name: Copy code to server
+        run: |
+          rsync -az --delete \
+            --exclude '.git' --exclude 'terraform' \
+            -e "ssh -i ~/.ssh/deploy_key" \
+            ./ ubuntu@${{ secrets.EC2_HOST }}:/opt/app/
+
+      - name: Build and restart the app
+        run: |
+          ssh -i ~/.ssh/deploy_key ubuntu@${{ secrets.EC2_HOST }} \
+            "APP_VERSION=${GITHUB_SHA::7} bash -s" <<'REMOTE'
+            set -e
+            cd /opt/app
+            export APP_VERSION
+            docker compose up -d --build
+            docker image prune -f
+
+            # First deploy only: put the app behind Nginx (reachable by IP until HTTPS is set up)
+            if [ ! -e /etc/nginx/sites-enabled/app ]; then
+              sed "s/DOMAIN_NAME/_/" nginx/app.conf | sudo tee /etc/nginx/sites-available/app > /dev/null
+              sudo ln -sf /etc/nginx/sites-available/app /etc/nginx/sites-enabled/app
+              sudo rm -f /etc/nginx/sites-enabled/default
+              sudo nginx -t && sudo systemctl reload nginx
+            fi
+          REMOTE
+
+      - name: Health check
+        run: |
+          for i in $(seq 1 10); do
+            if ssh -i ~/.ssh/deploy_key ubuntu@${{ secrets.EC2_HOST }} "curl -fsS http://127.0.0.1:8000/health"; then
+              echo "App is healthy"; exit 0
+            fi
+            echo "Waiting for app... ($i)"; sleep 5
+          done
+          echo "App did not become healthy"; exit 1
