@@ -41,7 +41,6 @@ flowchart LR
 
 <img width="1347" height="620" alt="ec2-instance" src="https://github.com/user-attachments/assets/33e244d8-bc82-47f9-81c0-0eaa64ecf4cb" />
 
-PUT-EC2-PICTURE-HERE
 
 **3. GitHub Actions pipeline:** Test and Deploy jobs both passed
 
