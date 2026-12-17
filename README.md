@@ -31,6 +31,19 @@ flowchart LR
     end
     TF[Terraform] -. creates .-> AWS
 ```
+## Screenshots
+<img width="1347" height="915" alt="Screenshot 2026-12-17 at 11 14 49 AM" src="https://github.com/user-attachments/assets/ab80ecf3-632d-4715-81f9-6b142151e2b4" />
+<img width="1301" height="836" alt="Screenshot 2026-12-17 at 11 14 33 AM" src="https://github.com/user-attachments/assets/ce9be280-539d-4b61-bb1c-6a9603c4589e" />
+<img width="1235" height="770" alt="Screenshot 2026-12-17 at 11 14 17 AM" src="https://github.com/user-attachments/assets/2c35e482-8cc0-4a1b-a569-3541e92544ec" />
+<img width="1347" height="915" alt="Screenshot 2026-12-17 at 11 14 53 AM" src="https://github.com/user-attachments/assets/b94741fe-ca9a-4b79-aad3-d2e4589c0bc4" />
+<img width="1346" height="915" alt="Screenshot 2026-12-17 at 11 28 21 AM" src="https://github.com/user-attachments/assets/76c74cfa-3db9-4a31-8459-27e5a17434f8" />
+<img width="1104" height="915" alt="Screenshot 2026-12-17 at 11 27 12 AM" src="https://github.com/user-attachments/assets/961de30d-0488-45bc-b7d0-45e49da4d230" />
+<img width="972" height="611" alt="Screenshot 2026-12-17 at 11 39 03 AM" src="https://github.com/user-attachments/assets/d8560829-4c33-4974-a21d-a39193b44d2b" />
+
+
+
+
+
 
 ## Project structure
 
