@@ -2,7 +2,7 @@
 
 A web app that is **tested, built and deployed to AWS automatically** every time code is pushed to GitHub.
 
-**Live demo:** https://YOUR-DOMAIN-HERE  ← replace once deployed
+**Live demo:** the server is turned off when not in use to save cost. Screenshots of the working deployment are below.
 
 ## What this project shows
 
@@ -32,18 +32,28 @@ flowchart LR
     TF[Terraform] -. creates .-> AWS
 ```
 ## Screenshots
-<img width="1347" height="915" alt="Screenshot 2026-12-17 at 11 14 49 AM" src="https://github.com/user-attachments/assets/ab80ecf3-632d-4715-81f9-6b142151e2b4" />
-<img width="1301" height="836" alt="Screenshot 2026-12-17 at 11 14 33 AM" src="https://github.com/user-attachments/assets/ce9be280-539d-4b61-bb1c-6a9603c4589e" />
-<img width="1235" height="770" alt="Screenshot 2026-12-17 at 11 14 17 AM" src="https://github.com/user-attachments/assets/2c35e482-8cc0-4a1b-a569-3541e92544ec" />
-<img width="1347" height="915" alt="Screenshot 2026-12-17 at 11 14 53 AM" src="https://github.com/user-attachments/assets/b94741fe-ca9a-4b79-aad3-d2e4589c0bc4" />
-<img width="1346" height="915" alt="Screenshot 2026-12-17 at 11 28 21 AM" src="https://github.com/user-attachments/assets/76c74cfa-3db9-4a31-8459-27e5a17434f8" />
-<img width="1104" height="915" alt="Screenshot 2026-12-17 at 11 27 12 AM" src="https://github.com/user-attachments/assets/961de30d-0488-45bc-b7d0-45e49da4d230" />
-<img width="972" height="611" alt="Screenshot 2026-12-17 at 11 39 03 AM" src="https://github.com/user-attachments/assets/d8560829-4c33-4974-a21d-a39193b44d2b" />
 
+**1. Terraform plan:** preview of the 4 AWS resources to create
 
+<img width="1301" alt="Terraform plan" src="https://github.com/user-attachments/assets/ce9be280-539d-4b61-bb1c-6a9603c4589e" />
 
+**2. EC2 instance running** in AWS Mumbai (ap-south-1)
 
+<img width="1347" height="620" alt="ec2-instance" src="https://github.com/user-attachments/assets/33e244d8-bc82-47f9-81c0-0eaa64ecf4cb" />
 
+PUT-EC2-PICTURE-HERE
+
+**3. GitHub Actions pipeline:** Test and Deploy jobs both passed
+
+<img width="1346" alt="GitHub Actions success" src="https://github.com/user-attachments/assets/76c74cfa-3db9-4a31-8459-27e5a17434f8" />
+
+**4. App live on AWS**, deployed automatically after a push
+
+<img width="1104" alt="App running live" src="https://github.com/user-attachments/assets/961de30d-0488-45bc-b7d0-45e49da4d230" />
+
+**5. Terraform destroy:** everything deleted after the demo, so nothing keeps costing money
+
+<img width="972" alt="Terraform destroy" src="https://github.com/user-attachments/assets/d8560829-4c33-4974-a21d-a39193b44d2b" />
 
 ## Project structure
 
